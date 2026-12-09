@@ -1,0 +1,17 @@
+node_modules/
+dist/
+web-dist/
+coverage/
+playwright-report/
+test-results/
+test-results-*/
+playwright-report-*/
+validation-tools/
+__pycache__/
+*.pyc
+*.zip
+.env*
+!.env.example
+.DS_Store
+*.log
+.local/

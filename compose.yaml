@@ -1,0 +1,160 @@
+name: loftline
+
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile.postgres
+    image: loftline-postgres:local
+    networks:
+      - backend
+    environment:
+      POSTGRES_USER: loftline
+      POSTGRES_PASSWORD: loftline
+      POSTGRES_DB: loftline
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U loftline -d loftline']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: .
+      target: runtime
+    image: loftline-app:local
+    command: ['node', 'dist/server/bootstrap.js']
+    networks:
+      - backend
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    environment:
+      DATABASE_URL: postgres://loftline:loftline@db:5432/loftline
+      RUNTIME_DATABASE_USER: loftline_runtime
+      RUNTIME_DATABASE_PASSWORD: loftline-runtime
+    depends_on:
+      db:
+        condition: service_healthy
+    init: true
+    restart: 'no'
+
+  app:
+    build:
+      context: .
+      target: runtime
+    image: loftline-app:local
+    networks:
+      - frontend
+      - backend
+      - telemetry
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    environment:
+      DATABASE_URL: postgres://loftline_runtime:loftline-runtime@db:5432/loftline
+      MIGRATE_ON_START: 'false'
+      ALLOWED_HOSTS: '${ALLOWED_HOSTS:-localhost,127.0.0.1,[::1],app}'
+      HOST: 0.0.0.0
+      PORT: 3000
+    ports:
+      - '127.0.0.1:${APP_PORT:-3000}:3000'
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+      start_period: 10s
+    init: true
+    restart: unless-stopped
+
+  simulator:
+    build:
+      context: .
+      target: runtime
+    image: loftline-app:local
+    networks:
+      - telemetry
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    command: ['node', 'dist/simulator/main.js']
+    environment:
+      APP_URL: http://app:3000
+      SIMULATOR_STATE_PATH: /app/state/simulator.json
+    volumes:
+      - simulator_state:/app/state
+    depends_on:
+      app:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+
+  tests:
+    profiles: ['test']
+    networks:
+      - backend
+    build:
+      context: .
+      target: test
+    environment:
+      TEST_DATABASE_URL: postgres://loftline:loftline@db:5432/loftline
+    command: ['sh', '-c', 'npm run check && npm run test:integration']
+    depends_on:
+      db:
+        condition: service_healthy
+
+  e2e:
+    profiles: ['e2e']
+    networks:
+      - frontend
+    build:
+      context: .
+      target: e2e
+    environment:
+      PLAYWRIGHT_BASE_URL: http://app:3000
+    depends_on:
+      app:
+        condition: service_healthy
+    init: true
+
+volumes:
+  postgres_data:
+  simulator_state:
+
+networks:
+  frontend:
+  backend:
+    internal: true
+  telemetry:
+    internal: true

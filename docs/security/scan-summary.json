@@ -1,0 +1,254 @@
+{
+  "scanner": {
+    "name": "Trivy",
+    "version": "0.77.0",
+    "release_url": "https://github.com/aquasecurity/trivy/releases/tag/v0.77.0",
+    "vulnerability_database": {
+      "Version": 2,
+      "NextUpdate": "2026-12-10T13:20:02.076774263Z",
+      "UpdatedAt": "2026-12-09T13:20:02.076774632Z",
+      "DownloadedAt": "2026-12-09T14:51:00.834184654Z"
+    },
+    "platform": "linux/amd64",
+    "image_source": "remote",
+    "scanners": [
+      "vuln"
+    ],
+    "telemetry_disabled": true,
+    "release_archive_sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6",
+    "binary_sha256": "ced1c210b96d6c27142c6d08b2abcd5a818cc3248c9d98deb23e8f93ed39ac37"
+  },
+  "images": [
+    {
+      "report": "node-bookworm-base.json",
+      "artifact": "node:24-bookworm-slim",
+      "repo_digests": [
+        "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f"
+      ],
+      "image_id": "sha256:223d29a9310af711a8ce0f8c735f6388794920047b3e6f61aed2edf8ef0f08cf",
+      "os": {
+        "Family": "debian",
+        "Name": "12.15"
+      },
+      "finding_counts": {
+        "LOW": 99,
+        "HIGH": 46,
+        "MEDIUM": 121,
+        "UNKNOWN": 16,
+        "CRITICAL": 1
+      },
+      "distinct_vulnerability_ids": 155,
+      "fix_available_counts": {
+        "HIGH": 38,
+        "MEDIUM": 31,
+        "LOW": 10
+      },
+      "critical_findings": [
+        {
+          "id": "CVE-2023-45853",
+          "package": "zlib1g",
+          "installed": "1:1.2.13.dfsg-1",
+          "fixed": null,
+          "status": "will_not_fix",
+          "target": "node:24-bookworm-slim (debian 12.15)"
+        }
+      ],
+      "report_sha256": "7bf173c70445772227b4b01b54ff68f5c2dc6b498cb70bd299c94c7aaac46783"
+    },
+    {
+      "report": "postgres-bookworm-base.json",
+      "artifact": "postgres:18-bookworm",
+      "repo_digests": [
+        "postgres@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35"
+      ],
+      "image_id": "sha256:b13c09fd6715320d084ad6f6f91373d07129f4678d3776b63291f1354a838be3",
+      "os": {
+        "Family": "debian",
+        "Name": "12.15"
+      },
+      "finding_counts": {
+        "LOW": 215,
+        "HIGH": 127,
+        "MEDIUM": 266,
+        "UNKNOWN": 32,
+        "CRITICAL": 4
+      },
+      "distinct_vulnerability_ids": 276,
+      "fix_available_counts": {
+        "HIGH": 45,
+        "MEDIUM": 62,
+        "LOW": 16,
+        "UNKNOWN": 6,
+        "CRITICAL": 1
+      },
+      "critical_findings": [
+        {
+          "id": "CVE-2025-7458",
+          "package": "libsqlite3-0",
+          "installed": "3.40.1-2+deb12u2",
+          "fixed": null,
+          "status": "affected",
+          "target": "postgres:18-bookworm (debian 12.15)"
+        },
+        {
+          "id": "CVE-2026-6653",
+          "package": "libxml2",
+          "installed": "2.9.14+dfsg-1.3~deb12u6",
+          "fixed": null,
+          "status": "fix_deferred",
+          "target": "postgres:18-bookworm (debian 12.15)"
+        },
+        {
+          "id": "CVE-2023-45853",
+          "package": "zlib1g",
+          "installed": "1:1.2.13.dfsg-1",
+          "fixed": null,
+          "status": "will_not_fix",
+          "target": "postgres:18-bookworm (debian 12.15)"
+        },
+        {
+          "id": "CVE-2025-68121",
+          "package": "stdlib",
+          "installed": "v1.24.6",
+          "fixed": "1.24.13, 1.25.7, 1.26.0-rc.3",
+          "status": "fixed",
+          "target": "usr/local/bin/gosu"
+        }
+      ],
+      "report_sha256": "be0d6c19cc0018ba3853efb4c5c467d964bc33015ee4d367196bc934e640332d"
+    },
+    {
+      "report": "node-trixie-comparison.json",
+      "artifact": "node:24-trixie-slim",
+      "repo_digests": [
+        "node@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143"
+      ],
+      "image_id": "sha256:b7a81c34e0327276fc20698a65deb323471ba49ac71f3da31f84dab35caedeac",
+      "os": {
+        "Family": "debian",
+        "Name": "13.8"
+      },
+      "finding_counts": {
+        "LOW": 82,
+        "HIGH": 75,
+        "MEDIUM": 82,
+        "UNKNOWN": 17
+      },
+      "distinct_vulnerability_ids": 140,
+      "fix_available_counts": {
+        "HIGH": 29,
+        "MEDIUM": 28,
+        "LOW": 16
+      },
+      "critical_findings": [],
+      "report_sha256": "f004490fe4d558e75a5c088806f3bc80c8594471363057528dedce42367c4d46"
+    },
+    {
+      "report": "postgres-trixie-comparison.json",
+      "artifact": "postgres:18-trixie",
+      "repo_digests": [
+        "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+      ],
+      "image_id": "sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63",
+      "os": {
+        "Family": "debian",
+        "Name": "13.8"
+      },
+      "finding_counts": {
+        "LOW": 176,
+        "HIGH": 102,
+        "MEDIUM": 167,
+        "UNKNOWN": 32,
+        "CRITICAL": 2
+      },
+      "distinct_vulnerability_ids": 232,
+      "fix_available_counts": {
+        "HIGH": 37,
+        "MEDIUM": 69,
+        "LOW": 28,
+        "UNKNOWN": 6,
+        "CRITICAL": 1
+      },
+      "critical_findings": [
+        {
+          "id": "CVE-2026-6653",
+          "package": "libxml2",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "fixed": null,
+          "status": "affected",
+          "target": "postgres:18-trixie (debian 13.8)"
+        },
+        {
+          "id": "CVE-2025-68121",
+          "package": "stdlib",
+          "installed": "v1.24.6",
+          "fixed": "1.24.13, 1.25.7, 1.26.0-rc.3",
+          "status": "fixed",
+          "target": "usr/local/bin/gosu"
+        }
+      ],
+      "report_sha256": "a444ce8aa24c4c74a60018f1981734275808c9e1a7b2d5f9fdf464bf0a1de97c"
+    }
+  ],
+  "source_scan": {
+    "report": "source-scan.json",
+    "created_at": "2026-12-09T17:01:56.970316759+02:00",
+    "scanners": [
+      "misconfig",
+      "secret"
+    ],
+    "misconfiguration_scanners": [
+      "dockerfile"
+    ],
+    "additional_file_pattern": "dockerfile:Dockerfile.*",
+    "excluded_directories": [
+      "node_modules",
+      "dist",
+      "web-dist",
+      "test-results",
+      "playwright-report",
+      "docs/security"
+    ],
+    "ignore_file_applied": false,
+    "secret_findings": 0,
+    "targets": [
+      {
+        "target": "Dockerfile",
+        "summary": {
+          "Successes": 26,
+          "Failures": 1
+        },
+        "findings": [
+          {
+            "id": "DS-0026",
+            "severity": "LOW",
+            "title": "No HEALTHCHECK defined",
+            "status": "FAIL"
+          }
+        ]
+      },
+      {
+        "target": "Dockerfile.postgres",
+        "summary": {
+          "Successes": 25,
+          "Failures": 2
+        },
+        "findings": [
+          {
+            "id": "DS-0002",
+            "severity": "HIGH",
+            "title": "Image user should not be 'root'",
+            "status": "FAIL"
+          },
+          {
+            "id": "DS-0026",
+            "severity": "LOW",
+            "title": "No HEALTHCHECK defined",
+            "status": "FAIL"
+          }
+        ]
+      }
+    ],
+    "report_sha256": "cfe3b38b0e6e388407eb1df11987d0c3db2eac4cd740e92632431bfc7a0156ef"
+  }
+}

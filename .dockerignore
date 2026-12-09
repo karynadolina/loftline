@@ -1,0 +1,17 @@
+node_modules
+dist
+web-dist
+.git
+.env*
+!.env.example
+.local
+coverage
+test-results
+test-results-*
+playwright-report-*
+validation-tools
+__pycache__
+*.pyc
+playwright-report
+*.zip
+*.log
